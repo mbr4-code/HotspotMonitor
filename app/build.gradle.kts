@@ -1,6 +1,7 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.plugin.compose")
     id("com.google.devtools.ksp")
 }
 
@@ -11,22 +12,21 @@ android {
         applicationId = "com.hotspotmonitor"
         minSdk = 29
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
     }
     signingConfigs {
         getByName("debug") {
-            storeFile = rootProject.file("keystore/hotspot-debug.jks")
-            storePassword = "android"
+            storeFile = rootProject.file(System.getenv("KS_FILE") ?: "keystore/release.jks")
+            storePassword = System.getenv("KS_PASS") ?: ""
             keyAlias = "hotspot"
-            keyPassword = "android"
+            keyPassword = System.getenv("KS_PASS") ?: ""
         }
     }
     buildTypes {
         getByName("debug") { signingConfig = signingConfigs.getByName("debug") }
     }
     buildFeatures { compose = true }
-    composeOptions { kotlinCompilerExtensionVersion = "2.0.21" }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

@@ -14,8 +14,8 @@ import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
 
-/** غيّر هذه القيمة إلى اسم مستودعك على GitHub، مثل: "your-name/hotspot-monitor". */
-const val GITHUB_REPO = "USER/hotspot-monitor"
+/** اسم المستودع على GitHub. */
+const val GITHUB_REPO = "mbr4-code/HotspotMonitor"
 
 data class Release(val version: String, val apkUrl: String, val notes: String)
 

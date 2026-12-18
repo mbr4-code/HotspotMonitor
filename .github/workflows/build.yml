@@ -20,7 +20,16 @@ jobs:
         with:
           gradle-version: '8.10.2'
 
+      - name: Decode signing key
+        env:
+          KS_B64: ${{ secrets.KS_B64 }}
+        run: |
+          mkdir -p keystore
+          echo "$KS_B64" | base64 -d > keystore/release.jks
       - name: Build debug APK
+        env:
+          KS_PASS: ${{ secrets.KS_PASS }}
+          KS_FILE: keystore/release.jks
         run: gradle :app:assembleDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
